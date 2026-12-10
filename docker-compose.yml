@@ -1,0 +1,22 @@
+services:
+  spark:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ${SPARK_CONTAINER_NAME:-projekt2_spark}
+    user: "0:0"
+    working_dir: /app
+    command: ["tail", "-f", "/dev/null"]
+    shm_size: 2g
+    ports:
+      - "${SPARK_UI_PORT:-4040}:4040"
+    environment:
+      PYSPARK_PYTHON: python3
+      PYSPARK_DRIVER_PYTHON: python3
+      SPARK_LOCAL_DIRS: /tmp/spark-local
+      PYTHONUNBUFFERED: "1"
+      HOME: /tmp
+    volumes:
+      - .:/app
+      - ${HOST_LICHESS_DATA_DIR:-./lichess_data}:/data:ro
+    restart: unless-stopped

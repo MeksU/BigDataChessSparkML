@@ -18,6 +18,7 @@ output/cleaned_games.parquet/
 
 # Wykresy
 /wykresy/*
+/sprawozdanie/*
 
 # Python i srodowiska wirtualne
 __pycache__/

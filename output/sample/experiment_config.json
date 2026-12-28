@@ -16,7 +16,7 @@
     "numpy_version": "1.24.4",
     "os": "Linux 6.6.87.2-microsoft-standard-WSL2"
   },
-  "updated_at_utc": "2026-12-28T21:19:51.344260+00:00",
+  "updated_at_utc": "2026-12-28T22:25:33.269007+00:00",
   "stages": {
     "eda_clean": {
       "status": "OK",
@@ -38,8 +38,8 @@
       "dropped_after_move_count": [
         "movetext"
       ],
-      "elapsed_seconds": 24.55,
-      "completed_at_utc": "2026-12-28T21:16:42.911035+00:00"
+      "elapsed_seconds": 24.48,
+      "completed_at_utc": "2026-12-28T22:22:26.256486+00:00"
     },
     "problem1_classification": {
       "status": "OK",
@@ -53,11 +53,89 @@
         "gbt"
       ],
       "best_model": "logistic_regression",
+      "final_selection_criterion": "max validation areaUnderROC (test set used only for the final evaluation)",
+      "best_val_roc_auc": 0.723782,
       "best_test_roc_auc": 0.729827,
       "elo_baseline_roc_auc": 0.729574,
       "param_grids_tested": 14,
-      "elapsed_seconds": 98.3,
-      "completed_at_utc": "2026-12-28T21:18:24.116902+00:00"
+      "param_grids": {
+        "logistic_regression": [
+          {
+            "regParam": 0.001,
+            "elasticNetParam": 0.5
+          },
+          {
+            "regParam": 0.0001,
+            "elasticNetParam": 0.5
+          },
+          {
+            "regParam": 0.01,
+            "elasticNetParam": 0.5
+          },
+          {
+            "regParam": 0.0001,
+            "elasticNetParam": 0.0
+          },
+          {
+            "regParam": 0.01,
+            "elasticNetParam": 0.0
+          },
+          {
+            "regParam": 0.001,
+            "elasticNetParam": 0.0
+          }
+        ],
+        "random_forest": [
+          {
+            "numTrees": 40,
+            "maxDepth": 8
+          },
+          {
+            "numTrees": 20,
+            "maxDepth": 8
+          },
+          {
+            "numTrees": 40,
+            "maxDepth": 5
+          },
+          {
+            "numTrees": 20,
+            "maxDepth": 5
+          }
+        ],
+        "gbt": [
+          {
+            "maxDepth": 4,
+            "maxIter": 15
+          },
+          {
+            "maxDepth": 4,
+            "maxIter": 30
+          },
+          {
+            "maxDepth": 6,
+            "maxIter": 30
+          },
+          {
+            "maxDepth": 6,
+            "maxIter": 15
+          }
+        ]
+      },
+      "fixed_params": {
+        "logistic_regression": {
+          "maxIter": 50
+        },
+        "random_forest": {
+          "maxBins": 32
+        },
+        "gbt": {
+          "maxBins": 32,
+          "stepSize": 0.1
+        }
+      },
+      "elapsed_seconds": 99.79,
+      "completed_at_utc": "2026-12-28T22:24:08.997550+00:00"
     },
     "problem2_clustering": {
       "status": "OK",
@@ -72,25 +150,39 @@
         7,
         8
       ],
+      "fixed_params": {
+        "kmeans": {
+          "maxIter": 50
+        },
+        "gmm": {
+          "maxIter": 100
+        }
+      },
+      "final_solution": {
+        "algorithm": "kmeans",
+        "k": 2,
+        "silhouette": 0.28632,
+        "criterion": "max silhouette (squaredEuclidean) across KMeans and GMM"
+      },
       "kmeans_best_k": 2,
       "kmeans_best_silhouette": 0.28632,
       "gmm_best_k": 2,
       "gmm_best_silhouette": 0.207415,
       "gmm_best_k_by_bic": 8,
-      "gmm_best_bic": 13034.8345,
+      "gmm_best_bic": 13034.8344,
       "pca_2d_explained_variance": [
         0.27284,
         0.1813
       ],
-      "elapsed_seconds": 56.89,
-      "completed_at_utc": "2026-12-28T21:19:24.200604+00:00"
+      "elapsed_seconds": 54.2,
+      "completed_at_utc": "2026-12-28T22:25:06.224971+00:00"
     },
     "verify_models": {
       "status": "OK",
       "verified_count": 5,
       "expected_count": 5,
-      "elapsed_seconds": 24.36,
-      "completed_at_utc": "2026-12-28T21:19:51.344289+00:00"
+      "elapsed_seconds": 24.5,
+      "completed_at_utc": "2026-12-28T22:25:33.269041+00:00"
     }
   }
 }

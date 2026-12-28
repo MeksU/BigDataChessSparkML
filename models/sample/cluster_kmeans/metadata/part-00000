@@ -1,1 +1,1 @@
-{"class":"org.apache.spark.ml.PipelineModel","timestamp":1798492755344,"sparkVersion":"3.5.5","uid":"PipelineModel_8a6c1458de70","paramMap":{"stageUids":["VectorAssembler_be146375fd06","StandardScaler_cbd764dfcfc3","KMeans_aaf125947e6d"]},"defaultParamMap":{}}
+{"class":"org.apache.spark.ml.PipelineModel","timestamp":1798496697497,"sparkVersion":"3.5.5","uid":"PipelineModel_54d83ba29d94","paramMap":{"stageUids":["VectorAssembler_630959dd2709","StandardScaler_33ea38252d4a","KMeans_42db1658394e"]},"defaultParamMap":{}}

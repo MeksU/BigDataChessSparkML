@@ -47,6 +47,19 @@
     "train_white_win_rate": 0.51792,
     "test_white_win_rate": 0.51798
   },
+  "fixed_params": {
+    "logistic_regression": {
+      "maxIter": 50
+    },
+    "random_forest": {
+      "maxBins": 32
+    },
+    "gbt": {
+      "maxBins": 32,
+      "stepSize": 0.1
+    }
+  },
+  "final_selection_criterion": "max validation areaUnderROC (test set used only for the final evaluation)",
   "best_model_key": "gbt",
   "best_model_name": "Gradient-Boosted Trees (GBT)",
   "models": [
@@ -1271,8 +1284,8 @@
       "model_path": "models/full/clf_logistic_regression",
       "model_size_mb": 0.014,
       "timings_seconds": {
-        "train_and_tuning": 374.28,
-        "test_eval": 35.58
+        "train_and_tuning": 377.49,
+        "test_eval": 34.13
       }
     },
     {
@@ -1749,8 +1762,8 @@
       "model_path": "models/full/clf_random_forest",
       "model_size_mb": 0.185,
       "timings_seconds": {
-        "train_and_tuning": 1016.66,
-        "test_eval": 15.15
+        "train_and_tuning": 1001.14,
+        "test_eval": 15.26
       }
     },
     {
@@ -2325,10 +2338,10 @@
         }
       ],
       "model_path": "models/full/clf_gbt",
-      "model_size_mb": 0.199,
+      "model_size_mb": 0.198,
       "timings_seconds": {
-        "train_and_tuning": 1154.31,
-        "test_eval": 10.7
+        "train_and_tuning": 1113.48,
+        "test_eval": 10.95
       }
     }
   ],
@@ -2488,5 +2501,5 @@
       "is_best": false
     }
   ],
-  "total_elapsed_seconds": 2665.45
+  "total_elapsed_seconds": 2611.07
 }

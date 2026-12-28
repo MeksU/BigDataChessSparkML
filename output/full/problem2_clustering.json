@@ -26,6 +26,20 @@
     7,
     8
   ],
+  "fixed_params": {
+    "kmeans": {
+      "maxIter": 50
+    },
+    "gmm": {
+      "maxIter": 100
+    }
+  },
+  "final_solution": {
+    "algorithm": "kmeans",
+    "k": 2,
+    "silhouette": 0.372991,
+    "criterion": "max silhouette (squaredEuclidean) across KMeans and GMM"
+  },
   "kmeans": {
     "best_k": 2,
     "best_silhouette": 0.372991,
@@ -38,7 +52,7 @@
         "silhouette": 0.372991,
         "wssse": 16138.8492,
         "log_likelihood": null,
-        "elapsed_seconds": 9.83,
+        "elapsed_seconds": 10.35,
         "status": "OK"
       },
       {
@@ -47,7 +61,7 @@
         "silhouette": 0.283673,
         "wssse": 13988.5184,
         "log_likelihood": null,
-        "elapsed_seconds": 5.81,
+        "elapsed_seconds": 5.88,
         "status": "OK"
       },
       {
@@ -65,7 +79,7 @@
         "silhouette": 0.23139,
         "wssse": 12117.9615,
         "log_likelihood": null,
-        "elapsed_seconds": 5.03,
+        "elapsed_seconds": 4.87,
         "status": "OK"
       },
       {
@@ -74,7 +88,7 @@
         "silhouette": 0.224261,
         "wssse": 11381.9118,
         "log_likelihood": null,
-        "elapsed_seconds": 5.12,
+        "elapsed_seconds": 5.13,
         "status": "OK"
       },
       {
@@ -83,7 +97,7 @@
         "silhouette": 0.204749,
         "wssse": 10805.5272,
         "log_likelihood": null,
-        "elapsed_seconds": 8.63,
+        "elapsed_seconds": 8.68,
         "status": "OK"
       },
       {
@@ -92,7 +106,7 @@
         "silhouette": 0.205537,
         "wssse": 10441.8501,
         "log_likelihood": null,
-        "elapsed_seconds": 8.66,
+        "elapsed_seconds": 9.21,
         "status": "OK"
       }
     ],
@@ -300,7 +314,7 @@
         "wssse": null,
         "log_likelihood": -23150.7553,
         "bic": 47145.6215,
-        "elapsed_seconds": 12.83,
+        "elapsed_seconds": 13.39,
         "status": "OK"
       },
       {
@@ -310,7 +324,7 @@
         "wssse": null,
         "log_likelihood": -22528.2757,
         "bic": 46326.5898,
-        "elapsed_seconds": 11.19,
+        "elapsed_seconds": 11.75,
         "status": "OK"
       },
       {
@@ -320,7 +334,7 @@
         "wssse": null,
         "log_likelihood": -22098.6308,
         "bic": 45893.2275,
-        "elapsed_seconds": 9.02,
+        "elapsed_seconds": 8.9,
         "status": "OK"
       },
       {
@@ -330,7 +344,7 @@
         "wssse": null,
         "log_likelihood": -21871.2625,
         "bic": 45864.4185,
-        "elapsed_seconds": 15.97,
+        "elapsed_seconds": 16.18,
         "status": "OK"
       },
       {
@@ -350,7 +364,7 @@
         "wssse": null,
         "log_likelihood": -21548.8292,
         "bic": 46071.4068,
-        "elapsed_seconds": 14.96,
+        "elapsed_seconds": 14.98,
         "status": "OK"
       },
       {
@@ -360,7 +374,7 @@
         "wssse": null,
         "log_likelihood": -21433.9409,
         "bic": 46267.5578,
-        "elapsed_seconds": 15.41,
+        "elapsed_seconds": 15.86,
         "status": "OK"
       }
     ],
@@ -44414,5 +44428,5 @@
       }
     ]
   },
-  "total_elapsed_seconds": 174.8
+  "total_elapsed_seconds": 177.75
 }

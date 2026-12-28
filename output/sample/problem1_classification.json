@@ -47,6 +47,19 @@
     "train_white_win_rate": 0.51529,
     "test_white_win_rate": 0.52326
   },
+  "fixed_params": {
+    "logistic_regression": {
+      "maxIter": 50
+    },
+    "random_forest": {
+      "maxBins": 32
+    },
+    "gbt": {
+      "maxBins": 32,
+      "stepSize": 0.1
+    }
+  },
+  "final_selection_criterion": "max validation areaUnderROC (test set used only for the final evaluation)",
   "best_model_key": "logistic_regression",
   "best_model_name": "Logistic Regression",
   "models": [
@@ -1271,8 +1284,8 @@
       "model_path": "models/sample/clf_logistic_regression",
       "model_size_mb": 0.014,
       "timings_seconds": {
-        "train_and_tuning": 18.23,
-        "test_eval": 1.35
+        "train_and_tuning": 20.59,
+        "test_eval": 1.16
       }
     },
     {
@@ -1794,8 +1807,8 @@
       "model_path": "models/sample/clf_random_forest",
       "model_size_mb": 0.237,
       "timings_seconds": {
-        "train_and_tuning": 19.49,
-        "test_eval": 1.15
+        "train_and_tuning": 18.45,
+        "test_eval": 1.11
       }
     },
     {
@@ -2337,8 +2350,8 @@
       "model_path": "models/sample/clf_gbt",
       "model_size_mb": 0.035,
       "timings_seconds": {
-        "train_and_tuning": 28.7,
-        "test_eval": 0.68
+        "train_and_tuning": 28.86,
+        "test_eval": 0.72
       }
     }
   ],
@@ -2498,5 +2511,5 @@
       "is_best": false
     }
   ],
-  "total_elapsed_seconds": 98.3
+  "total_elapsed_seconds": 99.79
 }

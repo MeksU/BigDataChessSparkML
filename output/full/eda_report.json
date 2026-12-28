@@ -740,8 +740,8 @@
     }
   ],
   "timings_seconds": {
-    "cleaning_and_dedup": 336.6,
-    "eda_and_stats": 111.16,
-    "total": 451.71
+    "cleaning_and_dedup": 336.34,
+    "eda_and_stats": 102.58,
+    "total": 442.89
   }
 }

@@ -66,7 +66,7 @@
           "prob_white_win": 0.4201
         }
       ],
-      "load_and_predict_seconds": 7.99,
+      "load_and_predict_seconds": 8.16,
       "error": null
     },
     {
@@ -128,7 +128,7 @@
           "prob_white_win": 0.3937
         }
       ],
-      "load_and_predict_seconds": 4.0,
+      "load_and_predict_seconds": 3.92,
       "error": null
     },
     {
@@ -190,7 +190,7 @@
           "prob_white_win": 0.4303
         }
       ],
-      "load_and_predict_seconds": 3.37,
+      "load_and_predict_seconds": 3.11,
       "error": null
     },
     {
@@ -245,7 +245,7 @@
           "assigned_cluster": 1
         }
       ],
-      "load_and_predict_seconds": 1.74,
+      "load_and_predict_seconds": 1.69,
       "error": null
     },
     {
@@ -300,9 +300,9 @@
           "assigned_cluster": 1
         }
       ],
-      "load_and_predict_seconds": 2.89,
+      "load_and_predict_seconds": 2.93,
       "error": null
     }
   ],
-  "total_elapsed_seconds": 24.36
+  "total_elapsed_seconds": 24.5
 }

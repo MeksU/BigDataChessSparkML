@@ -1,0 +1,1 @@
+{"class":"org.apache.spark.ml.feature.VectorAssembler","timestamp":1796940296205,"sparkVersion":"3.5.5","uid":"VectorAssembler_62e5aeade06a","paramMap":{"outputCol":"num_raw","inputCols":["elo_diff","avg_elo","base_time","increment"],"handleInvalid":"skip"},"defaultParamMap":{"outputCol":"VectorAssembler_62e5aeade06a__output","handleInvalid":"error"}}

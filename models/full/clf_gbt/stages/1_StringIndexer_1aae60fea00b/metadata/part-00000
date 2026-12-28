@@ -1,0 +1,1 @@
+{"class":"org.apache.spark.ml.feature.StringIndexerModel","timestamp":1796942529543,"sparkVersion":"3.5.5","uid":"StringIndexer_1aae60fea00b","paramMap":{"outputCol":"eco_volume_idx","handleInvalid":"keep","inputCol":"eco_volume"},"defaultParamMap":{"outputCol":"StringIndexer_1aae60fea00b__output","stringOrderType":"frequencyDesc","handleInvalid":"error"}}

@@ -1,0 +1,727 @@
+{
+  "mode": "sample",
+  "input_files_count": 1,
+  "cleaning": {
+    "total_raw": 100000,
+    "valid_before_dedup": 98865,
+    "rejected_validation": 1135,
+    "duplicates_removed": 0,
+    "final_clean": 98865,
+    "retention_pct": 98.865,
+    "missing_counts": {
+      "Site": 0,
+      "WhiteElo_or_BlackElo": 0,
+      "Result": 0,
+      "TimeControl": 0,
+      "ECO_or_Opening": 845,
+      "UTCDate": 0
+    },
+    "rule_violations": {
+      "invalid_elo_out_of_400_3500": 0,
+      "invalid_result": 0,
+      "invalid_time_control_or_0_0": 292,
+      "invalid_eco_or_opening": 845,
+      "zero_moves": 845,
+      "invalid_site": 0,
+      "invalid_utc_date": 0,
+      "duplicate_site": 0
+    }
+  },
+  "descriptive_stats": [
+    {
+      "column": "WhiteElo",
+      "count": 98865,
+      "mean": 1621.6,
+      "std": 251.579,
+      "min": 786.0,
+      "q25": 1450.0,
+      "median": 1617.0,
+      "q75": 1787.0,
+      "p95": 2042.0,
+      "max": 2659.0
+    },
+    {
+      "column": "BlackElo",
+      "count": 98865,
+      "mean": 1620.254,
+      "std": 252.484,
+      "min": 795.0,
+      "q25": 1448.0,
+      "median": 1615.0,
+      "q75": 1785.0,
+      "p95": 2042.0,
+      "max": 2659.0
+    },
+    {
+      "column": "avg_elo",
+      "count": 98865,
+      "mean": 1620.927,
+      "std": 230.098,
+      "min": 844.5,
+      "q25": 1461.0,
+      "median": 1614.0,
+      "q75": 1772.5,
+      "p95": 2013.5,
+      "max": 2558.5
+    },
+    {
+      "column": "elo_diff",
+      "count": 98865,
+      "mean": 1.346,
+      "std": 205.668,
+      "min": -1263.0,
+      "q25": -107.0,
+      "median": 1.0,
+      "q75": 111.0,
+      "p95": 337.0,
+      "max": 1230.0
+    },
+    {
+      "column": "num_moves",
+      "count": 98865,
+      "mean": 33.321,
+      "std": 15.237,
+      "min": 1.0,
+      "q25": 23.0,
+      "median": 32.0,
+      "q75": 42.0,
+      "p95": 61.0,
+      "max": 154.0
+    },
+    {
+      "column": "base_time",
+      "count": 98865,
+      "mean": 271.687,
+      "std": 361.228,
+      "min": 0.0,
+      "q25": 60.0,
+      "median": 180.0,
+      "q75": 300.0,
+      "p95": 900.0,
+      "max": 10800.0
+    },
+    {
+      "column": "increment",
+      "count": 98865,
+      "mean": 1.534,
+      "std": 4.554,
+      "min": 0.0,
+      "q25": 0.0,
+      "median": 0.0,
+      "q75": 1.0,
+      "p95": 8.0,
+      "max": 180.0
+    },
+    {
+      "column": "estimated_duration",
+      "count": 98865,
+      "mean": 333.06,
+      "std": 462.467,
+      "min": 40.0,
+      "q25": 60.0,
+      "median": 240.0,
+      "q75": 420.0,
+      "p95": 980.0,
+      "max": 18000.0
+    }
+  ],
+  "distributions": {
+    "avg_elo_hist": [
+      {
+        "bin_order": 900,
+        "label": "<1000",
+        "count": 128
+      },
+      {
+        "bin_order": 1000,
+        "label": "1000-1099",
+        "count": 661
+      },
+      {
+        "bin_order": 1100,
+        "label": "1100-1199",
+        "count": 2022
+      },
+      {
+        "bin_order": 1200,
+        "label": "1200-1299",
+        "count": 4709
+      },
+      {
+        "bin_order": 1300,
+        "label": "1300-1399",
+        "count": 9209
+      },
+      {
+        "bin_order": 1400,
+        "label": "1400-1499",
+        "count": 13657
+      },
+      {
+        "bin_order": 1500,
+        "label": "1500-1599",
+        "count": 16586
+      },
+      {
+        "bin_order": 1600,
+        "label": "1600-1699",
+        "count": 16856
+      },
+      {
+        "bin_order": 1700,
+        "label": "1700-1799",
+        "count": 13744
+      },
+      {
+        "bin_order": 1800,
+        "label": "1800-1899",
+        "count": 9871
+      },
+      {
+        "bin_order": 1900,
+        "label": "1900-1999",
+        "count": 5874
+      },
+      {
+        "bin_order": 2000,
+        "label": "2000-2099",
+        "count": 3161
+      },
+      {
+        "bin_order": 2100,
+        "label": "2100-2199",
+        "count": 1497
+      },
+      {
+        "bin_order": 2200,
+        "label": "2200-2299",
+        "count": 653
+      },
+      {
+        "bin_order": 2300,
+        "label": "2300-2399",
+        "count": 211
+      },
+      {
+        "bin_order": 2400,
+        "label": "2400+",
+        "count": 26
+      }
+    ],
+    "elo_diff_hist": [
+      {
+        "bin_order": -550,
+        "label": "<-500",
+        "count": 1557
+      },
+      {
+        "bin_order": -500,
+        "label": "-500..-451",
+        "count": 693
+      },
+      {
+        "bin_order": -450,
+        "label": "-450..-401",
+        "count": 997
+      },
+      {
+        "bin_order": -400,
+        "label": "-400..-351",
+        "count": 1379
+      },
+      {
+        "bin_order": -350,
+        "label": "-350..-301",
+        "count": 1876
+      },
+      {
+        "bin_order": -300,
+        "label": "-300..-251",
+        "count": 2634
+      },
+      {
+        "bin_order": -250,
+        "label": "-250..-201",
+        "count": 3844
+      },
+      {
+        "bin_order": -200,
+        "label": "-200..-151",
+        "count": 5451
+      },
+      {
+        "bin_order": -150,
+        "label": "-150..-101",
+        "count": 7448
+      },
+      {
+        "bin_order": -100,
+        "label": "-100..-51",
+        "count": 10074
+      },
+      {
+        "bin_order": -50,
+        "label": "-50..-1",
+        "count": 12868
+      },
+      {
+        "bin_order": 0,
+        "label": "+0..+49",
+        "count": 12845
+      },
+      {
+        "bin_order": 50,
+        "label": "+50..+99",
+        "count": 10456
+      },
+      {
+        "bin_order": 100,
+        "label": "+100..+149",
+        "count": 7838
+      },
+      {
+        "bin_order": 150,
+        "label": "+150..+199",
+        "count": 5619
+      },
+      {
+        "bin_order": 200,
+        "label": "+200..+249",
+        "count": 3940
+      },
+      {
+        "bin_order": 250,
+        "label": "+250..+299",
+        "count": 2759
+      },
+      {
+        "bin_order": 300,
+        "label": "+300..+349",
+        "count": 1976
+      },
+      {
+        "bin_order": 350,
+        "label": "+350..+399",
+        "count": 1366
+      },
+      {
+        "bin_order": 400,
+        "label": "+400..+449",
+        "count": 1015
+      },
+      {
+        "bin_order": 450,
+        "label": "+450..+499",
+        "count": 702
+      },
+      {
+        "bin_order": 500,
+        "label": ">=+500",
+        "count": 1528
+      }
+    ],
+    "num_moves_hist": [
+      {
+        "bin_order": 0,
+        "label": "1-4",
+        "count": 1660
+      },
+      {
+        "bin_order": 5,
+        "label": "5-9",
+        "count": 2362
+      },
+      {
+        "bin_order": 10,
+        "label": "10-14",
+        "count": 4628
+      },
+      {
+        "bin_order": 15,
+        "label": "15-19",
+        "count": 8235
+      },
+      {
+        "bin_order": 20,
+        "label": "20-24",
+        "count": 11818
+      },
+      {
+        "bin_order": 25,
+        "label": "25-29",
+        "count": 14467
+      },
+      {
+        "bin_order": 30,
+        "label": "30-34",
+        "count": 13990
+      },
+      {
+        "bin_order": 35,
+        "label": "35-39",
+        "count": 11887
+      },
+      {
+        "bin_order": 40,
+        "label": "40-44",
+        "count": 8931
+      },
+      {
+        "bin_order": 45,
+        "label": "45-49",
+        "count": 6741
+      },
+      {
+        "bin_order": 50,
+        "label": "50-54",
+        "count": 4837
+      },
+      {
+        "bin_order": 55,
+        "label": "55-59",
+        "count": 3561
+      },
+      {
+        "bin_order": 60,
+        "label": "60-64",
+        "count": 2336
+      },
+      {
+        "bin_order": 65,
+        "label": "65-69",
+        "count": 1528
+      },
+      {
+        "bin_order": 70,
+        "label": "70-74",
+        "count": 853
+      },
+      {
+        "bin_order": 75,
+        "label": "75-79",
+        "count": 464
+      },
+      {
+        "bin_order": 80,
+        "label": "80-84",
+        "count": 259
+      },
+      {
+        "bin_order": 85,
+        "label": "85-89",
+        "count": 127
+      },
+      {
+        "bin_order": 90,
+        "label": "90-94",
+        "count": 65
+      },
+      {
+        "bin_order": 95,
+        "label": "95-99",
+        "count": 41
+      },
+      {
+        "bin_order": 100,
+        "label": "100+",
+        "count": 75
+      }
+    ],
+    "time_category": [
+      {
+        "category": "Bullet",
+        "count": 36567
+      },
+      {
+        "category": "Blitz",
+        "count": 39567
+      },
+      {
+        "category": "Rapid",
+        "count": 21255
+      },
+      {
+        "category": "Classical",
+        "count": 1476
+      }
+    ],
+    "result": [
+      {
+        "category": "1-0",
+        "count": 49342
+      },
+      {
+        "category": "0-1",
+        "count": 46117
+      },
+      {
+        "category": "1/2-1/2",
+        "count": 3406
+      }
+    ],
+    "eco_volume": [
+      {
+        "category": "A",
+        "count": 26988
+      },
+      {
+        "category": "B",
+        "count": 28533
+      },
+      {
+        "category": "C",
+        "count": 28321
+      },
+      {
+        "category": "D",
+        "count": 12619
+      },
+      {
+        "category": "E",
+        "count": 2404
+      }
+    ],
+    "termination": [
+      {
+        "category": "Normal",
+        "count": 64449
+      },
+      {
+        "category": "Time forfeit",
+        "count": 33889
+      },
+      {
+        "category": "Abandoned",
+        "count": 520
+      },
+      {
+        "category": "Rules infraction",
+        "count": 7
+      }
+    ],
+    "monthly_games": [
+      {
+        "category": "2015-06",
+        "count": 1431
+      },
+      {
+        "category": "2015-07",
+        "count": 97434
+      }
+    ]
+  },
+  "correlations": {
+    "columns": [
+      "WhiteElo",
+      "BlackElo",
+      "avg_elo",
+      "elo_diff",
+      "num_moves",
+      "estimated_duration",
+      "white_score"
+    ],
+    "pearson_rows": 98865,
+    "spearman_rows": 98865,
+    "spearman_is_sampled": false,
+    "pearson": [
+      [
+        1.0,
+        0.667,
+        0.9126,
+        0.4043,
+        0.1621,
+        -0.2128,
+        0.153
+      ],
+      [
+        0.667,
+        1.0,
+        0.9133,
+        -0.4117,
+        0.1816,
+        -0.2118,
+        -0.1617
+      ],
+      [
+        0.9126,
+        0.9133,
+        1.0,
+        -0.0048,
+        0.1883,
+        -0.2326,
+        -0.0051
+      ],
+      [
+        0.4043,
+        -0.4117,
+        -0.0048,
+        1.0,
+        -0.0246,
+        -0.0003,
+        0.3857
+      ],
+      [
+        0.1621,
+        0.1816,
+        0.1883,
+        -0.0246,
+        1.0,
+        -0.0345,
+        -0.0316
+      ],
+      [
+        -0.2128,
+        -0.2118,
+        -0.2326,
+        -0.0003,
+        -0.0345,
+        1.0,
+        0.0003
+      ],
+      [
+        0.153,
+        -0.1617,
+        -0.0051,
+        0.3857,
+        -0.0316,
+        0.0003,
+        1.0
+      ]
+    ],
+    "spearman": [
+      [
+        1.0,
+        0.6672,
+        0.9088,
+        0.3671,
+        0.1719,
+        -0.3184,
+        0.146
+      ],
+      [
+        0.6672,
+        1.0,
+        0.9094,
+        -0.3738,
+        0.1915,
+        -0.3172,
+        -0.1567
+      ],
+      [
+        0.9088,
+        0.9094,
+        1.0,
+        -0.0041,
+        0.1996,
+        -0.3486,
+        -0.0059
+      ],
+      [
+        0.3671,
+        -0.3738,
+        -0.0041,
+        1.0,
+        -0.0265,
+        0.0006,
+        0.3876
+      ],
+      [
+        0.1719,
+        0.1915,
+        0.1996,
+        -0.0265,
+        1.0,
+        -0.0307,
+        -0.0322
+      ],
+      [
+        -0.3184,
+        -0.3172,
+        -0.3486,
+        0.0006,
+        -0.0307,
+        1.0,
+        -0.001
+      ],
+      [
+        0.146,
+        -0.1567,
+        -0.0059,
+        0.3876,
+        -0.0322,
+        -0.001,
+        1.0
+      ]
+    ]
+  },
+  "chi_square": [
+    {
+      "feature": "black_has_title",
+      "target": "Result",
+      "statistic": 229.5819,
+      "degrees_of_freedom": 2,
+      "p_value": 0.0,
+      "cramers_v": 0.04819,
+      "significant_005": true
+    },
+    {
+      "feature": "white_has_title",
+      "target": "Result",
+      "statistic": 173.1175,
+      "degrees_of_freedom": 2,
+      "p_value": 0.0,
+      "cramers_v": 0.04185,
+      "significant_005": true
+    },
+    {
+      "feature": "elo_bucket",
+      "target": "Result",
+      "statistic": 159.5828,
+      "degrees_of_freedom": 12,
+      "p_value": 0.0,
+      "cramers_v": 0.02841,
+      "significant_005": true
+    },
+    {
+      "feature": "time_category",
+      "target": "Result",
+      "statistic": 119.6959,
+      "degrees_of_freedom": 6,
+      "p_value": 0.0,
+      "cramers_v": 0.0246,
+      "significant_005": true
+    },
+    {
+      "feature": "eco_volume",
+      "target": "Result",
+      "statistic": 57.7821,
+      "degrees_of_freedom": 8,
+      "p_value": 1.2668780469127228e-09,
+      "cramers_v": 0.01709,
+      "significant_005": true
+    },
+    {
+      "feature": "is_tournament",
+      "target": "Result",
+      "statistic": 23.8364,
+      "degrees_of_freedom": 2,
+      "p_value": 6.667846351615658e-06,
+      "cramers_v": 0.01553,
+      "significant_005": true
+    },
+    {
+      "feature": "day_of_week",
+      "target": "Result",
+      "statistic": 22.3628,
+      "degrees_of_freedom": 12,
+      "p_value": 0.03364880733649689,
+      "cramers_v": 0.01063,
+      "significant_005": true
+    }
+  ],
+  "timings_seconds": {
+    "cleaning_and_dedup": 7.78,
+    "eda_and_stats": 11.8,
+    "total": 24.55
+  }
+}

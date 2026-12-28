@@ -1,0 +1,308 @@
+{
+  "mode": "full",
+  "all_ok": true,
+  "verified_count": 5,
+  "expected_count": 5,
+  "models": [
+    {
+      "model_name": "clf_logistic_regression",
+      "display_name": "Logistic Regression",
+      "task_type": "classification",
+      "model_path": "models/full/clf_logistic_regression",
+      "exists": true,
+      "size_mb": 0.014,
+      "status": "OK",
+      "stages": [
+        "StringIndexerModel",
+        "StringIndexerModel",
+        "StringIndexerModel",
+        "OneHotEncoderModel",
+        "VectorAssembler",
+        "StandardScalerModel",
+        "VectorAssembler",
+        "LogisticRegressionModel"
+      ],
+      "rows_scored": 100,
+      "null_predictions": 0,
+      "sample_predictions": [
+        {
+          "WhiteElo": 1643,
+          "BlackElo": 1717,
+          "elo_diff": -74,
+          "actual_label": 0,
+          "predicted_label": 0,
+          "prob_white_win": 0.431
+        },
+        {
+          "WhiteElo": 1543,
+          "BlackElo": 1426,
+          "elo_diff": 117,
+          "actual_label": 0,
+          "predicted_label": 1,
+          "prob_white_win": 0.6481
+        },
+        {
+          "WhiteElo": 1815,
+          "BlackElo": 1787,
+          "elo_diff": 28,
+          "actual_label": 0,
+          "predicted_label": 1,
+          "prob_white_win": 0.5445
+        },
+        {
+          "WhiteElo": 2055,
+          "BlackElo": 1995,
+          "elo_diff": 60,
+          "actual_label": 0,
+          "predicted_label": 1,
+          "prob_white_win": 0.5925
+        },
+        {
+          "WhiteElo": 1868,
+          "BlackElo": 1904,
+          "elo_diff": -36,
+          "actual_label": 0,
+          "predicted_label": 0,
+          "prob_white_win": 0.479
+        }
+      ],
+      "load_and_predict_seconds": 7.88,
+      "error": null
+    },
+    {
+      "model_name": "clf_random_forest",
+      "display_name": "Random Forest",
+      "task_type": "classification",
+      "model_path": "models/full/clf_random_forest",
+      "exists": true,
+      "size_mb": 0.185,
+      "status": "OK",
+      "stages": [
+        "StringIndexerModel",
+        "StringIndexerModel",
+        "StringIndexerModel",
+        "VectorAssembler",
+        "RandomForestClassificationModel"
+      ],
+      "rows_scored": 100,
+      "null_predictions": 0,
+      "sample_predictions": [
+        {
+          "WhiteElo": 1643,
+          "BlackElo": 1717,
+          "elo_diff": -74,
+          "actual_label": 0,
+          "predicted_label": 0,
+          "prob_white_win": 0.3994
+        },
+        {
+          "WhiteElo": 1543,
+          "BlackElo": 1426,
+          "elo_diff": 117,
+          "actual_label": 0,
+          "predicted_label": 1,
+          "prob_white_win": 0.6433
+        },
+        {
+          "WhiteElo": 1815,
+          "BlackElo": 1787,
+          "elo_diff": 28,
+          "actual_label": 0,
+          "predicted_label": 1,
+          "prob_white_win": 0.6087
+        },
+        {
+          "WhiteElo": 2055,
+          "BlackElo": 1995,
+          "elo_diff": 60,
+          "actual_label": 0,
+          "predicted_label": 1,
+          "prob_white_win": 0.6264
+        },
+        {
+          "WhiteElo": 1868,
+          "BlackElo": 1904,
+          "elo_diff": -36,
+          "actual_label": 0,
+          "predicted_label": 0,
+          "prob_white_win": 0.4385
+        }
+      ],
+      "load_and_predict_seconds": 3.83,
+      "error": null
+    },
+    {
+      "model_name": "clf_gbt",
+      "display_name": "Gradient-Boosted Trees (GBT)",
+      "task_type": "classification",
+      "model_path": "models/full/clf_gbt",
+      "exists": true,
+      "size_mb": 0.199,
+      "status": "OK",
+      "stages": [
+        "StringIndexerModel",
+        "StringIndexerModel",
+        "StringIndexerModel",
+        "VectorAssembler",
+        "GBTClassificationModel"
+      ],
+      "rows_scored": 100,
+      "null_predictions": 0,
+      "sample_predictions": [
+        {
+          "WhiteElo": 1643,
+          "BlackElo": 1717,
+          "elo_diff": -74,
+          "actual_label": 0,
+          "predicted_label": 0,
+          "prob_white_win": 0.4298
+        },
+        {
+          "WhiteElo": 1543,
+          "BlackElo": 1426,
+          "elo_diff": 117,
+          "actual_label": 0,
+          "predicted_label": 1,
+          "prob_white_win": 0.6437
+        },
+        {
+          "WhiteElo": 1815,
+          "BlackElo": 1787,
+          "elo_diff": 28,
+          "actual_label": 0,
+          "predicted_label": 1,
+          "prob_white_win": 0.5412
+        },
+        {
+          "WhiteElo": 2055,
+          "BlackElo": 1995,
+          "elo_diff": 60,
+          "actual_label": 0,
+          "predicted_label": 1,
+          "prob_white_win": 0.5845
+        },
+        {
+          "WhiteElo": 1868,
+          "BlackElo": 1904,
+          "elo_diff": -36,
+          "actual_label": 0,
+          "predicted_label": 0,
+          "prob_white_win": 0.4792
+        }
+      ],
+      "load_and_predict_seconds": 3.25,
+      "error": null
+    },
+    {
+      "model_name": "cluster_kmeans",
+      "display_name": "KMeans Clustering",
+      "task_type": "clustering",
+      "model_path": "models/full/cluster_kmeans",
+      "exists": true,
+      "size_mb": 0.006,
+      "status": "OK",
+      "stages": [
+        "VectorAssembler",
+        "StandardScalerModel",
+        "KMeansModel"
+      ],
+      "rows_scored": 100,
+      "null_predictions": 0,
+      "sample_predictions": [
+        {
+          "ECO": "C41",
+          "Opening": "Philidor Defense: Hanham Variation",
+          "total_games": 8959,
+          "avg_elo": 1675.6,
+          "assigned_cluster": 0
+        },
+        {
+          "ECO": "C48",
+          "Opening": "Four Knights Game: Spanish Variation",
+          "total_games": 13711,
+          "avg_elo": 1555.8,
+          "assigned_cluster": 0
+        },
+        {
+          "ECO": "C00",
+          "Opening": "French Defense: Two Knights Variation",
+          "total_games": 22291,
+          "avg_elo": 1732.0,
+          "assigned_cluster": 1
+        },
+        {
+          "ECO": "B46",
+          "Opening": "Sicilian Defense: Paulsen Variation",
+          "total_games": 16091,
+          "avg_elo": 1758.9,
+          "assigned_cluster": 1
+        },
+        {
+          "ECO": "D15",
+          "Opening": "Slav Defense: Three Knights Variation",
+          "total_games": 30111,
+          "avg_elo": 1764.8,
+          "assigned_cluster": 1
+        }
+      ],
+      "load_and_predict_seconds": 1.73,
+      "error": null
+    },
+    {
+      "model_name": "cluster_gmm",
+      "display_name": "Gaussian Mixture Model (GMM)",
+      "task_type": "clustering",
+      "model_path": "models/full/cluster_gmm",
+      "exists": true,
+      "size_mb": 0.01,
+      "status": "OK",
+      "stages": [
+        "VectorAssembler",
+        "StandardScalerModel",
+        "GaussianMixtureModel"
+      ],
+      "rows_scored": 100,
+      "null_predictions": 0,
+      "sample_predictions": [
+        {
+          "ECO": "C41",
+          "Opening": "Philidor Defense: Hanham Variation",
+          "total_games": 8959,
+          "avg_elo": 1675.6,
+          "assigned_cluster": 0
+        },
+        {
+          "ECO": "C48",
+          "Opening": "Four Knights Game: Spanish Variation",
+          "total_games": 13711,
+          "avg_elo": 1555.8,
+          "assigned_cluster": 0
+        },
+        {
+          "ECO": "C00",
+          "Opening": "French Defense: Two Knights Variation",
+          "total_games": 22291,
+          "avg_elo": 1732.0,
+          "assigned_cluster": 0
+        },
+        {
+          "ECO": "B46",
+          "Opening": "Sicilian Defense: Paulsen Variation",
+          "total_games": 16091,
+          "avg_elo": 1758.9,
+          "assigned_cluster": 0
+        },
+        {
+          "ECO": "D15",
+          "Opening": "Slav Defense: Three Knights Variation",
+          "total_games": 30111,
+          "avg_elo": 1764.8,
+          "assigned_cluster": 0
+        }
+      ],
+      "load_and_predict_seconds": 2.83,
+      "error": null
+    }
+  ],
+  "total_elapsed_seconds": 23.74
+}

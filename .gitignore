@@ -7,13 +7,17 @@
 lichess_data/*
 !lichess_data/.gitkeep
 
-# Wygenerowane raporty, agregaty i posredni zbior oczyszczony
-output/*
-!output/.gitkeep
+# Ciezki posredni zbior oczyszczony w output/ (~450 MB w trybie full)
+# Lekkie raporty (output/*/*.json), probki weryfikacyjne (output/*/*_verify_sample.parquet)
+# oraz zapisane modele (models/) sa celowo sledzone w repozytorium.
+output/*/cleaned_games.parquet/
+output/cleaned_games.parquet/
 
-# Zapisane modele pyspark.ml (PipelineModel)
-models/*
-!models/.gitkeep
+# Lokalne archiwa (np. output.zip, models.zip)
+*.zip
+
+# Wykresy
+/wykresy/*
 
 # Python i srodowiska wirtualne
 __pycache__/

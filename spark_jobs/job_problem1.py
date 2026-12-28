@@ -50,6 +50,15 @@ EXCLUDED_LEAKAGE_COLS = [
     "num_moves",
 ]
 
+# Non-tuned hyperparameters, saved to the reports together with the tuned grids
+FIXED_PARAMS = {
+    "logistic_regression": {"maxIter": 50},
+    "random_forest": {"maxBins": 32},
+    "gbt": {"maxBins": 32, "stepSize": 0.1},
+}
+
+FINAL_SELECTION_CRITERION = "max validation areaUnderROC (test set used only for the final evaluation)"
+
 
 def compute_roc_curve_points(pred_df: DataFrame, prob_col: str = "probability", bins: int = 100) -> list[dict]:
     """Compute ROC curve points (FPR, TPR, threshold) cleanly in Spark DataFrame without collect()."""
@@ -367,7 +376,7 @@ def build_pipelines_and_grids(seed: int):
         outputCol="features",
         handleInvalid="skip",
     )
-    lr = LogisticRegression(featuresCol="features", labelCol="label", maxIter=50)
+    lr = LogisticRegression(featuresCol="features", labelCol="label", **FIXED_PARAMS["logistic_regression"])
     lr_pipe = Pipeline(stages=lr_indexers + [lr_ohe, lr_num_asm, lr_scaler, lr_asm, lr])
     lr_grid = (
         ParamGridBuilder()
@@ -386,7 +395,7 @@ def build_pipelines_and_grids(seed: int):
         outputCol="features",
         handleInvalid="skip",
     )
-    rf = RandomForestClassifier(featuresCol="features", labelCol="label", seed=seed, maxBins=32)
+    rf = RandomForestClassifier(featuresCol="features", labelCol="label", seed=seed, **FIXED_PARAMS["random_forest"])
     rf_pipe = Pipeline(stages=rf_indexers + [rf_asm, rf])
     rf_grid = (
         ParamGridBuilder()
@@ -405,7 +414,7 @@ def build_pipelines_and_grids(seed: int):
         outputCol="features",
         handleInvalid="skip",
     )
-    gbt = GBTClassifier(featuresCol="features", labelCol="label", seed=seed, maxBins=32, stepSize=0.1)
+    gbt = GBTClassifier(featuresCol="features", labelCol="label", seed=seed, **FIXED_PARAMS["gbt"])
     gbt_pipe = Pipeline(stages=gbt_indexers + [gbt_asm, gbt])
     gbt_grid = (
         ParamGridBuilder()
@@ -511,7 +520,8 @@ def main():
             test_df.unpersist()
 
         ml_models_only = [m for m in model_results if m["model_key"] != "elo_baseline"]
-        best_overall = max(ml_models_only, key=lambda m: m["metrics"]["roc_auc"] or 0.0)
+        # Final model is chosen on validation ROC-AUC only; the test set must not influence the choice
+        best_overall = max(ml_models_only, key=lambda m: m["best_val_roc_auc"] or 0.0)
         total_elapsed = round(time.perf_counter() - t_start, 2)
 
         report = {
@@ -536,6 +546,8 @@ def main():
                 "train_white_win_rate": clean_num(train_stats["white_win_share"], 5),
                 "test_white_win_rate": clean_num(test_stats["white_win_share"], 5),
             },
+            "fixed_params": FIXED_PARAMS,
+            "final_selection_criterion": FINAL_SELECTION_CRITERION,
             "best_model_key": best_overall["model_key"],
             "best_model_name": best_overall["display_name"],
             "models": model_results,
@@ -557,9 +569,16 @@ def main():
                 "test_count": test_count,
                 "models_trained": [m["model_key"] for m in ml_models_only],
                 "best_model": best_overall["model_key"],
+                "final_selection_criterion": FINAL_SELECTION_CRITERION,
+                "best_val_roc_auc": best_overall["best_val_roc_auc"],
                 "best_test_roc_auc": best_overall["metrics"]["roc_auc"],
                 "elo_baseline_roc_auc": elo_baseline["metrics"]["roc_auc"],
                 "param_grids_tested": len(all_tuning_results),
+                "param_grids": {
+                    m["model_key"]: [r["params"] for r in all_tuning_results if r["model_key"] == m["model_key"]]
+                    for m in ml_models_only
+                },
+                "fixed_params": FIXED_PARAMS,
                 "elapsed_seconds": total_elapsed,
             },
         )

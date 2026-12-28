@@ -393,7 +393,11 @@ with tab2:
         counts = clf["dataset_counts"]
         models = clf["models"]
         elo_m = next((m for m in models if m["model_key"] == "elo_baseline"), None)
-        best_m = next((m for m in models if m["model_key"] == clf["best_model_key"]), models[-1])
+        # Final model = best validation ROC-AUC (the test set is used only for reporting)
+        best_m = max(
+            (m for m in models if m["model_key"] != "elo_baseline"),
+            key=lambda m: m.get("best_val_roc_auc") or 0.0,
+        )
 
         k1, k2, k3, k4 = st.columns(4)
         k1.metric("Zbior treningowy (train)", _fmt_int(counts["train_count"]))
@@ -404,7 +408,7 @@ with tab2:
             else None
         )
         k3.metric(
-            f"Najlepszy ROC-AUC ({best_m['display_name']})",
+            f"Testowy ROC-AUC ({best_m['display_name']})",
             f"{best_m['metrics']['roc_auc']:.4f}",
             delta_auc,
         )
@@ -424,6 +428,11 @@ with tab2:
             f"Podzial danych: **{clf['split_strategy']}** | Strojenie: **{clf['tuning_strategy']}** | "
             f"Wykluczone kolumny (data leakage): `{', '.join(clf['features']['excluded_data_leakage'])}`"
             + (f"\n\n{scope_note}" if scope_note else "")
+        )
+
+        st.success(
+            f"Model koncowy: **{best_m['display_name']}** — najwyzszy walidacyjny ROC-AUC "
+            f"({best_m['best_val_roc_auc']:.4f}). Zbior testowy sluzy wylacznie do koncowej oceny."
         )
 
         # Comparison table
@@ -510,7 +519,7 @@ with tab2:
                 "Wybierz model do inspekcji macierzy pomylek i waznosci cech:",
                 options=[m["display_name"] for m in models],
                 index=next(
-                    (i for i, m in enumerate(models) if m["model_key"] == clf["best_model_key"]),
+                    (i for i, m in enumerate(models) if m["model_key"] == best_m["model_key"]),
                     0,
                 ),
             )
@@ -640,6 +649,14 @@ with tab3:
             "Wariancja wyjasniona PCA 2D",
             f"{(pca_data['cumulative_explained_variance'] or 0) * 100:.1f}%",
             f"PC1={ev[0] * 100:.1f}%, PC2={ev[1] * 100:.1f}%" if len(ev) >= 2 else None,
+        )
+
+        km_wins = (km_data["best_silhouette"] or -1.0) >= (gmm_data["best_silhouette"] or -1.0)
+        final_name, final_data = ("KMeans", km_data) if km_wins else ("GaussianMixture", gmm_data)
+        st.success(
+            f"Rozwiazanie koncowe: **{final_name}, k={final_data['best_k']}** — najwyzszy Silhouette "
+            f"({final_data['best_silhouette']:.4f}), jedyna miara wspolna dla obu algorytmow "
+            "(WSSSE dotyczy tylko KMeans, a BIC tylko GMM)."
         )
 
         # Scan k=2..8 charts

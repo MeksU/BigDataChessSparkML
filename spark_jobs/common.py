@@ -31,6 +31,9 @@ SELECTED_MONTHS = [
 ]
 SAMPLE_MONTH = SELECTED_MONTHS[0]
 
+# Seed used for the published results (keep in sync with RANDOM_SEED in src/config.py and .env.example)
+DEFAULT_SEED = 142949143032
+
 # Explicit Parquet schema WITHOUT UTCTime (time32[ms] causes Spark 3.5 Parquet reader issues)
 # and WITHOUT post-game rating diff columns (WhiteRatingDiff, BlackRatingDiff).
 # WhiteElo/BlackElo are physically int16 in Lichess Parquet -> declared as ShortType then cast to int.
@@ -100,7 +103,7 @@ CLUSTER_FEATURE_COLS = [
 def parse_common_args(description: str) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--mode", choices=["sample", "full"], required=True)
-    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
     parser.add_argument("--sample-rows", type=int, default=100_000)
     parser.add_argument("--driver-memory", type=str, default="8g")
     parser.add_argument("--shuffle-partitions", type=int, default=48)
@@ -148,7 +151,7 @@ def _find_month_parquets(month: str) -> list[str]:
 
 
 def read_raw_parquet(
-    spark: SparkSession, mode: str, sample_rows: int, seed: int = 42
+    spark: SparkSession, mode: str, sample_rows: int, seed: int = DEFAULT_SEED
 ) -> tuple[DataFrame, list[str]]:
     """Read native Lichess Parquet directly with explicit schema (excluding UTCTime)."""
     if mode == "sample":
@@ -333,7 +336,7 @@ def build_clean_dataframe(validated_df: DataFrame) -> DataFrame:
 
 
 def load_or_build_clean_df(
-    spark: SparkSession, mode: str, sample_rows: int, seed: int = 42
+    spark: SparkSession, mode: str, sample_rows: int, seed: int = DEFAULT_SEED
 ) -> tuple[DataFrame, str]:
     """Load cached cleaned_games.parquet if available, else clean raw Parquet on the fly."""
     paths = get_mode_paths(mode)

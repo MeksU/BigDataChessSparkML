@@ -33,7 +33,7 @@ SPARK_DRIVER_MEMORY = os.getenv("SPARK_DRIVER_MEMORY", "8g").strip() or "8g"
 SPARK_SHUFFLE_PARTITIONS = int(os.getenv("SPARK_SHUFFLE_PARTITIONS", "64"))
 
 # Reproducibility and sample mode settings
-RANDOM_SEED = int(os.getenv("RANDOM_SEED", "42"))
+RANDOM_SEED = int(os.getenv("RANDOM_SEED", "142949143032"))
 SAMPLE_ROWS = int(os.getenv("SAMPLE_ROWS", "100000"))
 
 _ENV_LICHESS_DATA_DIR = os.getenv("LICHESS_DATA_DIR", "./lichess_data").strip() or "./lichess_data"

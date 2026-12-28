@@ -31,6 +31,8 @@ from common import (
 )
 
 K_RANGE = list(range(2, 9))  # k = 2..8
+KMEANS_MAX_ITER = 50
+GMM_MAX_ITER = 100
 
 
 def aggregate_openings(clean_df: DataFrame, min_games: int) -> tuple[DataFrame, int]:
@@ -65,7 +67,7 @@ def aggregate_openings(clean_df: DataFrame, min_games: int) -> tuple[DataFrame, 
         filtered = agg_df.filter(F.col("total_games") >= F.lit(used_min_games)).persist(
             StorageLevel.MEMORY_AND_DISK
         )
-        # Materialize filtered before releasing agg_df so the 10.8M groupBy never re-executes
+        # Materialize filtered before releasing agg_df so the game-level groupBy never re-executes
         filtered.count()
         return filtered, used_min_games
     finally:
@@ -221,7 +223,7 @@ def main():
                         predictionCol="prediction",
                         k=k,
                         seed=args.seed,
-                        maxIter=50,
+                        maxIter=KMEANS_MAX_ITER,
                     )
                     km_model = km.fit(scaled_df)
                     km_pred = km_model.transform(scaled_df)
@@ -252,7 +254,7 @@ def main():
                             probabilityCol="probability",
                             k=k,
                             seed=args.seed,
-                            maxIter=100,
+                            maxIter=GMM_MAX_ITER,
                         )
                         gmm_model = gmm.fit(scaled_df)
                         gmm_pred = gmm_model.transform(scaled_df)
@@ -307,7 +309,7 @@ def main():
                     stages=[
                         VectorAssembler(inputCols=CLUSTER_FEATURE_COLS, outputCol="raw_features", handleInvalid="skip"),
                         StandardScaler(inputCol="raw_features", outputCol="features", withMean=True, withStd=True),
-                        KMeans(featuresCol="features", predictionCol="prediction", k=best_km_k, seed=args.seed, maxIter=50),
+                        KMeans(featuresCol="features", predictionCol="prediction", k=best_km_k, seed=args.seed, maxIter=KMEANS_MAX_ITER),
                     ]
                 )
                 best_km_model = best_km_pipe.fit(openings_df)
@@ -324,7 +326,7 @@ def main():
                             probabilityCol="probability",
                             k=best_gmm_k,
                             seed=args.seed,
-                            maxIter=100,
+                            maxIter=GMM_MAX_ITER,
                         ),
                     ]
                 )
@@ -343,7 +345,7 @@ def main():
                                 probabilityCol="probability",
                                 k=2,
                                 seed=args.seed,
-                                maxIter=100,
+                                maxIter=GMM_MAX_ITER,
                             ),
                         ]
                     )
@@ -414,6 +416,16 @@ def main():
         km_profiles, km_eco_crosstab = summarize_clusters(opening_points, "cluster_kmeans")
         gmm_profiles, gmm_eco_crosstab = summarize_clusters(opening_points, "cluster_gmm")
 
+        # Silhouette is the only criterion available for both algorithms (WSSSE is KMeans-only, BIC is GMM-only)
+        kmeans_wins = best_km_sil >= best_gmm_sil
+        final_solution = {
+            "algorithm": "kmeans" if kmeans_wins else "gmm",
+            "k": best_km_k if kmeans_wins else best_gmm_k,
+            "silhouette": clean_num(best_km_sil if kmeans_wins else best_gmm_sil, 6),
+            "criterion": "max silhouette (squaredEuclidean) across KMeans and GMM",
+        }
+        fixed_params = {"kmeans": {"maxIter": KMEANS_MAX_ITER}, "gmm": {"maxIter": GMM_MAX_ITER}}
+
         total_elapsed = round(time.perf_counter() - t_start, 2)
         report = {
             "mode": args.mode,
@@ -425,6 +437,8 @@ def main():
             "features": CLUSTER_FEATURE_COLS,
             "preprocessing": "VectorAssembler -> StandardScaler(withMean=True, withStd=True)",
             "k_range": K_RANGE,
+            "fixed_params": fixed_params,
+            "final_solution": final_solution,
             "kmeans": {
                 "best_k": best_km_k,
                 "best_silhouette": clean_num(best_km_sil, 6),
@@ -464,6 +478,8 @@ def main():
                 "min_games_threshold": used_min_games,
                 "openings_clustered": openings_count,
                 "k_range": K_RANGE,
+                "fixed_params": fixed_params,
+                "final_solution": final_solution,
                 "kmeans_best_k": best_km_k,
                 "kmeans_best_silhouette": clean_num(best_km_sil, 6),
                 "gmm_best_k": best_gmm_k,

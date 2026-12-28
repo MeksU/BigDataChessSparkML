@@ -2,6 +2,37 @@
 
 Aplikacja w Pythonie wykorzystująca **Apache Spark 3.5 (`Spark DataFrame` + `pyspark.ml`)** działający w jednym kontenerze Docker (`apache/spark:3.5.5-python3`) do czyszczenia, deduplikacji, analizy statystycznej (EDA, korelacje Pearsona/Spearmana, test Chi-kwadrat + V Craméra) oraz rozwiązania **dwóch odrębnych problemów uczenia maszynowego** na zbiorze partii szachowych **Lichess** (**lipiec–grudzień 2015**, 34 pliki Parquet, **7.20 GB** skompresowanego Parquet, **19 079 035 partii**).
 
+**Zespół:** Maksymilian Toczek (143032), Damian Barwiołek (142949)
+
+---
+
+## Problemy analityczne
+
+1. **Klasyfikacja wyniku partii** — czy wygrają białe (`1-0`), czy czarne (`0-1`), na podstawie rankingów, tempa gry, tytułów i rodziny otwarcia. Remisy są pominięte.
+2. **Grupowanie otwarć szachowych** — wyszukanie grup otwarć o podobnym profilu (siła graczy, długość partii, wyniki, tempo gry).
+
+---
+
+## Źródło danych
+
+* **Zbiór:** [Lichess/standard-chess-games](https://huggingface.co/datasets/Lichess/standard-chess-games) (Hugging Face), tworzony na podstawie [database.lichess.org](https://database.lichess.org/#standard_games)
+* **Licencja:** CC0 1.0 (domena publiczna)
+* **Zakres:** pliki z lipca–grudnia 2015. Plik lipcowy zawiera też 6 593 partie (po czyszczeniu) z datą UTC 30 czerwca 2015.
+* **Pobieranie:** automatyczne, przez `python main.py prepare-data --mode sample|full`
+
+| Kolumna | Znaczenie | Wykorzystanie |
+| :--- | :--- | :--- |
+| `Event` | Nazwa rozgrywki | Cecha `is_tournament` |
+| `Site` | Adres URL partii | Identyfikator do deduplikacji |
+| `Result` | Wynik (`1-0`, `0-1`, `1/2-1/2`) | Etykieta w Problemie 1, odsetki wyników w Problemie 2 |
+| `WhiteTitle`, `BlackTitle` | Tytuł szachowy gracza | Cechy `white_has_title`, `black_has_title` |
+| `WhiteElo`, `BlackElo` | Ranking gracza (w Lichess liczony systemem Glicko-2) | Cechy rankingowe |
+| `UTCDate` | Data partii | Podział czasowy, dzień tygodnia |
+| `ECO`, `Opening` | Kod i nazwa otwarcia | Rodzina ECO (Problem 1), klucz agregacji (Problem 2) |
+| `Termination` | Sposób zakończenia partii | EDA i Problem 2 (przegrane na czas) |
+| `TimeControl` | Tempo gry (`baza+inkrement` w sekundach) | Cechy czasu gry |
+| `movetext` | Zapis posunięć | Tylko do policzenia liczby posunięć |
+
 ---
 
 ## Architektura i przepływ danych
@@ -25,7 +56,7 @@ Aplikacja w Pythonie wykorzystująca **Apache Spark 3.5 (`Spark DataFrame` + `py
 │       test niezależności Chi-kwadrat                                    │
 │                                                                         │
 │  [Etap 2] job_problem1.py — Klasyfikacja wyniku partii (1-0 vs 0-1)     │
-│     • cechy przedmeczowe i wczesnodebiutowe ECO (zero data leakage)     │
+│     • cechy przedmeczowe i rodzina otwarcia ECO (bez danych po partii)  │
 │     • split train/test przed fit (full: czasowy Jul–Nov vs Dec)         │
 │     • 3 modele: LogisticRegression, RandomForest, GBT + Baseline Elo    │
 │     • ParamGridBuilder + TrainValidationSplit (80/20)                   │
@@ -78,7 +109,7 @@ Aplikacja w Pythonie wykorzystująca **Apache Spark 3.5 (`Spark DataFrame` + `py
 ## Struktura projektu
 
 ```text
-projekt2/
+BigDataChessSparkML/
 ├── main.py                      # Główna aplikacja CLI (run-all, podkomendy, status, reset)
 ├── dashboard.py                 # Interaktywny dashboard Streamlit + Plotly (4 zakładki)
 ├── Dockerfile                   # Obraz oparty na apache/spark:3.5.5-python3 (+ numpy<2)
@@ -99,6 +130,7 @@ projekt2/
 │   ├── job_problem2.py          # Problem 2: Grupowanie otwarć (KMeans vs GMM, k=2..8, PCA 2D)
 │   └── job_verify_models.py     # Ponowny odczyt i test predykcji dla 5 zapisanych PipelineModel
 ├── lichess_data/                # Domyślny katalog na pobrane pliki Parquet (LICHESS_DATA_DIR)
+├── wykresy/                     # Wykresy wyników (tryb full)
 ├── output/                      # Lekkie raporty JSON i pośredni oczyszczony Parquet (sample/ oraz full/)
 └── models/                      # Zapisane wytrenowane PipelineModel (sample/ oraz full/)
 ```
@@ -108,10 +140,10 @@ projekt2/
 ## Uruchomienie od zera
 
 ### 1. Przygotowanie środowiska po stronie hosta
-Upewnij się, że **Docker Desktop** jest uruchomiony, a następnie w katalogu `projekt2/`:
+Upewnij się, że **Docker Desktop** jest uruchomiony, a następnie w katalogu `BigDataChessSparkML/`:
 
 ```powershell
-cd projekt2
+cd BigDataChessSparkML
 python -m pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
@@ -159,15 +191,22 @@ Dashboard dostępny jest pod adresem `http://localhost:8501`. W trakcie działan
 
 1. **Ochrona przed wyciekiem danych (Data Leakage) i higiena cech:**
    * Przy odczycie Parquet jawnie pomijane są kolumny `UTCTime` (typ `time32[ms]`), `WhiteRatingDiff`, `BlackRatingDiff`, `White`, `Black`.
-   * W Problemie 1 dodatkowo wykluczane są `Termination`, `movetext` i `num_moves` (dane znane dopiero po zakończeniu partii). Zestaw cech obejmuje cechy przedmeczowe oraz wczesnodebiutową rodzinę otwarcia `eco_volume` (`A`–`E`).
+   * W Problemie 1 dodatkowo wykluczane są `Termination`, `movetext` i `num_moves` (dane znane dopiero po zakończeniu partii). Zestaw cech obejmuje cechy przedmeczowe oraz rodzinę otwarcia `eco_volume` (`A`–`E`). **Ograniczenie:** rodzina otwarcia jest znana dopiero po pierwszych posunięciach, więc model nie jest w pełni przedmeczowy.
    * W `LogisticRegression` usunięto ścisłą współliniowość cech ciągłych (zostawiono `elo_diff`, `avg_elo`, `base_time`, `increment`), a w drzewach (`RandomForest`, `GBT`) zachowano pełny zestaw 13 cech.
    * Podział na `train` i `test` (w `full` podział czasowy: lipiec–listopad vs grudzień 2015) odbywa się **przed** wywołaniem `.fit()` na jakimkolwiek `StringIndexer`, `OneHotEncoder`, `StandardScaler` czy klasyfikatorze.
+   * Zbiór testowy służy wyłącznie do końcowej oceny. Hiperparametry i model końcowy są wybierane według walidacyjnego ROC-AUC.
 2. **Wydajność w Spark DataFrame i bezpieczeństwo pamięci (`full`):**
    * Zliczanie posunięć z `movetext` realizowane jest w 100% natywnie w JVM (`split` + `filter` + `rlike` + `size`, zero Python UDF), po czym kolumna `movetext` jest natychmiast usuwana (`.drop("movetext")`).
    * Wielokrotnie używane DataFrame są buforowane przez `persist(StorageLevel.MEMORY_AND_DISK)` i jawnie zwalniane przez `unpersist()` w blokach `try...finally`.
    * Korelacja Pearsona jest zawsze liczona na 100% danych; korelacja Spearmana (wymagająca globalnego sortowania w Spark ML) jest w trybie `full` liczona po zwolnieniu `clean_df` na deterministycznej próbie `1 000 000` partii (z jawnym zapisem w raporcie).
    * Test Chi-kwadrat uzupełniono o miarę siły efektu **V Craméra**, a grupowanie `GaussianMixture` o kryterium **BIC**.
 3. **Powtarzalność eksperymentów:**
-   * Stałe ziarno losowości `RANDOM_SEED=42` we wszystkich algorytmach i podziałach.
-   * Pełna konfiguracja (wersje Spark/Python/Java/NumPy, parametry pamięci/partycji, podziały, siatki parametrów, czasy) zapisywana jest do `output/<mode>/experiment_config.json`.
+   * Stałe ziarno losowości `RANDOM_SEED=142949143032` we wszystkich losowych podziałach i algorytmach. Z tym ziarnem uzyskano wyniki w `output/` i `models/`.
+   * Konfiguracja (wersje Spark/Python/Java/NumPy, parametry pamięci/partycji, sposób podziału, czasy) zapisywana jest do `output/<mode>/experiment_config.json`.
+   * Siatki parametrów z wynikami walidacji są w `problem1_classification.json` (`tuning_results`), a wyniki dla `k=2..8` w `problem2_clustering.json` (`scan`).
+   * Parametry stałe: `LogisticRegression` `maxIter=50`; `RandomForest` `maxBins=32`; `GBT` `maxBins=32`, `stepSize=0.1`; `KMeans` `maxIter=50`; `GaussianMixture` `maxIter=100`. Są zapisane w metadanych modeli w `models/`, a przy kolejnych uruchomieniach także w raportach JSON (`fixed_params`).
    * Wszystkie 5 wytrenowanych modeli (`clf_logistic_regression`, `clf_random_forest`, `clf_gbt`, `cluster_kmeans`, `cluster_gmm`) jest zapisywanych jako `PipelineModel` i automatycznie weryfikowanych po ponownym odczycie w etapie `verify-models`.
+4. **Wybór rozwiązań końcowych (tryb `full`):**
+   * **Klasyfikacja: GBT** (`maxDepth=6`, `maxIter=30`) — najwyższy walidacyjny ROC-AUC: 0,72964 wobec 0,72951 (LR) i 0,72816 (RF). Na zbiorze testowym GBT uzyskał 0,7313, a sam wzór Elo 0,7311, więc przewaga modeli nad wzorem jest minimalna.
+   * **Grupowanie: KMeans, k=2** — wyższy Silhouette niż GMM (0,373 wobec 0,282) i czytelniejsze profile: klaster 0 to otwarcia graczy o niższym rankingu (średnio 1636) i wolniejszej grze, a klaster 1 o wyższym rankingu (średnio 1834) i większym udziale partii bullet.
+   * Algorytmy grupowania porównano według Silhouette, bo to jedyna miara policzona dla obu (WSSSE dotyczy tylko KMeans, BIC tylko GMM). Dla samego GMM kryterium BIC wskazuje `k=5`, a Silhouette `k=2`; zapisano wariant `k=2`.
